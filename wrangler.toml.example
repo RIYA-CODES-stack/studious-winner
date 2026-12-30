@@ -1,0 +1,11 @@
+name = "riya-python-studio-guard"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
+# Set TURNSTILE_SECRET with: npx wrangler secret put TURNSTILE_SECRET

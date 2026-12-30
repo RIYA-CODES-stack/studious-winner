@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riya Gollen Python Code Studio — write, run and learn Python directly in your browser.">
+  <meta name="theme-color" content="#11152d">
+  <title>Riya Gollen | Python Code Studio</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span>Riya <i>Gollen</i></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <div class="nav-menu"><button class="nav-menu-trigger" type="button" aria-expanded="false">Run Python <span>⌄</span></button><div class="nav-dropdown"><a href="#studio">Open Code Editor</a><a href="#studio" data-load-example="hello">Hello World Example</a><a href="#studio" data-load-example="loop">Loops Example</a></div></div>
+      <div class="nav-menu"><button class="nav-menu-trigger" type="button" aria-expanded="false">My Workspace <span>⌄</span></button><div class="nav-dropdown"><a href="#history">My Runs / History</a><a href="#projects">My Projects</a><a href="#howto">How to Use</a></div></div>
+      <a href="#feedback">Feedback</a><a href="#about">About</a>
+    </nav>
+    <span class="made-pill">✦ Made with care by Riya</span>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR BROWSER-BASED PYTHON SPACE</div>
+        <h1>Ideas into code.<br><em>Code into</em> possibilities.</h1>
+        <p class="hero-sub">A simple, friendly place to write Python, run programs, explore results and keep your coding session organised.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#studio">Start coding <span>↗</span></a><a class="text-btn" href="#howto">See how it works ↓</a></div>
+        <div class="mini-stats"><div><b>01</b><span>Write code</span></div><div><b>02</b><span>Run repeatedly</span></div><div><b>03</b><span>Review output</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="float-chip chip-python">🐍 Python</div><div class="float-chip chip-code">&lt; / &gt;</div>
+        <img src="assets/riya-studio-hero.png" alt="3D cartoon coding mascot and Python studio concept" onerror="this.style.display='none'">
+        <div class="art-caption"><span class="caption-dot"></span> Create. Experiment. Learn.</div>
+      </div>
+    </section>
+
+    <section class="studio section" id="studio">
+      <div class="section-heading"><div><div class="eyebrow">THE CODING DESK</div><h2>Your Python workspace</h2><p>Run Python in your browser. Your variables stay available between runs until you refresh or close this page.</p></div><span class="runtime-status" id="runtimeStatus"><i></i> Python engine loads on first run</span></div>
+      <div class="ide">
+        <div class="ide-top"><div class="window-dots"><b></b><b></b><b></b></div><span class="ide-title">riya_python_studio.py</span><span class="ide-lang">PYTHON 3 · IN-BROWSER</span></div>
+        <div class="ide-body">
+          <div class="editor-pane"><div class="pane-label"><span>✎ &nbsp;EDITOR</span><span id="lineCount">5 lines</span></div>
+            <textarea id="codeEditor" spellcheck="false" aria-label="Python code editor"># Welcome to Riya Gollen Python Code Studio
+name = "Riya"
+for number in range(1, 4):
+    print(f"Hello {name}! This is run {number}.")
+print("Keep learning Python ✨")</textarea>
+            <div class="editor-tools"><span>Tip: use print() to display your result.</span><button class="quiet-btn" id="resetCode">Reset example</button></div>
+          </div>
+          <div class="output-pane"><div class="pane-label"><span>▸ &nbsp;TERMINAL OUTPUT</span><button class="quiet-btn" id="clearOutput">Clear output</button></div>
+            <div id="terminal" class="terminal" aria-live="polite"><div class="terminal-welcome">Riya Python Terminal <span>● ready</span></div><p class="muted-terminal">Press <b>Run code</b> to execute your first program.</p></div>
+            <div class="security-gate"><div><b>🛡️ Safe coding session</b><small id="securityMessage">Python runs locally in your browser. Human verification activates when the site owner configures it.</small></div><div id="turnstileWidget"></div></div><div class="run-bar"><span id="runMessage">Ready — write code and run it.</span><button class="run-btn" id="runCode">▶ &nbsp;Run code</button></div>
+          </div>
+        </div>
+        <div class="ide-foot"><span>● Session workspace active</span><span>Runs are kept in this browser tab session</span></div>
+      </div>
+      <div class="feature-strip"><div><span>⌘</span><b>Run multiple programs</b><small>Execute code as often as you like.</small></div><div><span>◷</span><b>Keep a run history</b><small>Review earlier code and output.</small></div><div><span>▣</span><b>Persistent Python session</b><small>Variables can carry across runs.</small></div></div>
+      <p class="privacy-note">Your code runs locally in your browser using Pyodide. A server-verified Cloudflare Turnstile check and rate limit protect the Run action when configured. Run history is stored in session storage and is cleared when the browser session ends. Avoid entering passwords or sensitive information.</p>
+    </section>
+
+    <section class="history-section section" id="history">
+      <div class="section-heading"><div><div class="eyebrow">YOUR WORK, IN ONE PLACE</div><h2>Recent runs</h2><p>Every successful or failed run in this open tab is listed here.</p></div><button class="outline-btn" id="clearHistory">Clear history</button></div>
+      <div id="historyList" class="history-list"><div class="empty-state">No runs yet. Your code history will appear here after you run a program.</div></div>
+    </section>
+
+    <section class="projects section" id="projects">
+      <div class="section-heading"><div><div class="eyebrow">EXPLORE MORE FROM RIYA</div><h2>Learning projects</h2><p>Discover the other educational tools created by Riya Gollen.</p></div></div>
+      <div class="project-grid">
+        <article class="project-card project-result"><div class="project-icon">✦</div><div class="project-tag">STUDENT RESULTS</div><h3>Smart Result Calculator</h3><p>Calculate student percentages, grades and class summaries with a simple workflow.</p><a href="https://riya-codes-stack.github.io/SMART-RESULT-CALCULATOR/" target="_blank" rel="noopener">Visit website ↗</a></article>
+        <article class="project-card project-physics"><div class="project-icon">⌬</div><div class="project-tag">PHYSICS LEARNING</div><h3>Physics Revision Hub</h3><p>Revise physics topics with focused learning resources and practice activities.</p><a href="https://riya-codes-stack.github.io/physics-revision-hub/" target="_blank" rel="noopener">Visit website ↗</a></article>
+      </div>
+    </section>
+
+    <section class="howto section" id="howto">
+      <div class="tutorial-card">
+        <div class="tutorial-copy"><div class="eyebrow">A QUICK WALKTHROUGH</div><h2>How to use<br>Python Code Studio</h2><p>A quick, faster-paced animated walkthrough with spoken narration. Press play and follow along.</p>
+          <ol><li><b>Write</b><span>Type or paste Python code in the editor.</span></li><li><b>Run</b><span>Click Run code and wait for the terminal output.</span></li><li><b>Review</b><span>Open Recent runs to revisit previous programs.</span></li></ol>
+        </div>
+        <div class="tutorial-screen"><div class="tutorial-window"><div class="tutorial-top"><span>● ● ●</span><b>QUICK START GUIDE</b><span>00:30</span></div><div class="tutorial-stage" id="tutorialStage"><div class="tutorial-visual" id="tutorialVisual"><div class="tutorial-icon">⌨</div><strong>Welcome to Python Studio</strong><small>Write • Run • Learn</small></div><div class="tutorial-subtitle" id="tutorialSubtitle">Welcome! Let's run your first Python program.</div></div><div class="tutorial-controls"><button id="tutorialPlay" aria-label="Play tutorial">▶</button><div class="progress-track"><div id="tutorialProgress"></div></div><span id="tutorialTime">00:00</span></div></div><p class="tutorial-hint">Press play for the 30-second guide with spoken voice narration (uses your browser's available voice).</p></div>
+      </div>
+    </section>
+
+    <section class="feedback section" id="feedback">
+      <div class="feedback-intro"><div class="eyebrow">YOUR VOICE MATTERS</div><h2>Help make this<br><em>studio better.</em></h2><p>Share your experience, report an issue or suggest a feature. Your feedback is valuable.</p><div class="email-note"><span>✉</span><div><b>Feedback contact</b><small>ravingollen1@gmail.com</small></div></div></div>
+      <form class="feedback-form" id="feedbackForm"><h3>Send your feedback</h3><label for="visitorName">Your name</label><input id="visitorName" name="name" placeholder="Enter your name" required><label for="visitorEmail">Your email</label><input id="visitorEmail" name="email" type="email" placeholder="you@example.com" required><label for="feedbackMessage">Your message</label><textarea id="feedbackMessage" name="message" rows="5" placeholder="Tell me what you think..." required></textarea><button class="primary-btn" type="submit">Prepare feedback email ↗</button><p class="form-note" id="formNote">Your email app will open with the feedback filled in. You can review and send it.</p></form>
+    </section>
+
+    <section class="about section" id="about"><div class="about-mark">&lt;/&gt;</div><div><div class="eyebrow">A LITTLE ABOUT THIS SPACE</div><h2>Built to make coding feel approachable.</h2><p>Riya Gollen Python Code Studio is a browser-based learning space for experimenting with Python. It is designed for beginners, curious learners and anyone who wants a quick place to test an idea.</p></div><div class="signature">Riya Gollen</div></section>
+  </main>
+  <footer><a class="footer-brand" href="#home">Riya <i>Gollen</i></a><div class="footer-links"><a href="#studio">Run Python</a><a href="#projects">Projects</a><a href="#howto">Tutorial</a><a href="#feedback">Feedback</a></div><span>© 2026 · Powered by Riya Gollen</span></footer>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
